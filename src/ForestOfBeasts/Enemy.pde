@@ -24,73 +24,82 @@ class Enemy {
     w = 50;
     h = 50;
     health = 3;
-
     e1 = loadImage("Jello.gif");
   }
 
-  // Member methods
-  void display() {
-    if (health <= 0) {
-      death();
-      return;
-    }
+  // Call this once per frame from your main sketch
+  void update(Player p, ArrayList<Item> items) {
+    if (health <= 0) death(items);
+    if (dead) return;
 
+    attack(p);
+    display();
+  }
+
+  void display() {
     image(e1, x, y, w, h);
   }
 
-  // Call this every frame, passing in your player
+  boolean isDead() {
+    return dead;
+  }
+
   void attack(Player p) {
-    if (dead) return;
+    if (canStartAttack(p)) startHitbox();
+    if (hitboxActive) updateHitbox(p);
+  }
 
-    // Distance between enemy center and player center
+  // True if the player is close enough and the cooldown has passed
+  boolean canStartAttack(Player p) {
     float d = dist(x + w/2, y + h/2, p.x + p.w/2, p.y + p.h/2);
+    return !hitboxActive && d <= attackRange && millis() - lastAttackTime >= attackInterval;
+  }
 
-    // Start a new hitbox if player is close and 5 seconds have passed
-    if (!hitboxActive && d <= attackRange && millis() - lastAttackTime >= attackInterval) {
-      hitboxActive = true;
-      damageDealt = false;
-      hitboxStartTime = millis();
-      lastAttackTime = millis();
+  void startHitbox() {
+    hitboxActive = true;
+    damageDealt = false;
+    hitboxStartTime = millis();
+    lastAttackTime = hitboxStartTime;
+  }
+
+  void updateHitbox(Player p) {
+    // Hitbox is centered on the enemy
+    float hx = x + w/2 - hitboxSize/2;
+    float hy = y + h/2 - hitboxSize/2;
+
+    // Draw it (remove this for an invisible hitbox)
+    noFill();
+    stroke(255, 0, 0);
+    rect(hx, hy, hitboxSize, hitboxSize);
+
+    if (!damageDealt && hitboxTouches(hx, hy, p)) {
+      p.health -= damage;
+      damageDealt = true;
     }
 
-    if (hitboxActive) {
-      // Hitbox is centered on the enemy
-      float hx = x + w/2 - hitboxSize/2;
-      float hy = y + h/2 - hitboxSize/2;
-
-      // Draw it (remove this for an invisible hitbox)
-      noFill();
-      stroke(255, 0, 0);
-      rect(hx, hy, hitboxSize, hitboxSize);
-
-      // Rectangle-vs-rectangle collision with the player
-      boolean hit = hx < p.x + p.w && hx + hitboxSize > p.x &&
-                    hy < p.y + p.h && hy + hitboxSize > p.y;
-
-      if (hit && !damageDealt) {
-        p.health -= damage;
-        damageDealt = true;
-      }
-
-      // Turn the hitbox off after its duration
-      if (millis() - hitboxStartTime >= hitboxDuration) {
-        hitboxActive = false;
-      }
+    // Turn the hitbox off after its duration
+    if (millis() - hitboxStartTime >= hitboxDuration) {
+      hitboxActive = false;
     }
+  }
+
+  // Rectangle-vs-rectangle collision with the player
+  boolean hitboxTouches(float hx, float hy, Player p) {
+    return hx < p.x + p.w && hx + hitboxSize > p.x &&
+           hy < p.y + p.h && hy + hitboxSize > p.y;
   }
 
   void fire() {}
   void jump() {}
 
-  void death() {
-    if (!dead) {
-      dead = true;
+  void death(ArrayList<Item> items) {
+    if (dead) return;
+    dead = true;
+    hitboxActive = false;
 
-      // 1 in 5 chance to drop an item
-      if (random(5) < 1) {
-        Item dropped = new Item(x, y);
-        // Add item to your game's item list here
-      }
+    // 1 in 5 chance to drop an item
+    if (random(5) < 1) {
+      items.add(new Item(x, y));
     }
   }
 }
