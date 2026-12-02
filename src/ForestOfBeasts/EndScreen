@@ -1,0 +1,24 @@
+// Gideon Gordon
+class EndScreen {
+  PImage ES;
+  boolean active = false;
+
+  EndScreen(String filename) {
+    img = loadImage(filename);
+  }
+
+  // Call every frame; switches on once the timer runs out
+  void check(Timer t) {
+    if (t.isFinished()) {
+      active = true;
+    }
+  }
+
+  boolean isActive() {
+    return active;
+  }
+
+  void display() {
+    image(ES, 0, 0, width, height);
+  }
+}
