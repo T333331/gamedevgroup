@@ -7,7 +7,7 @@ class Enemy {
 
   // Attack variables
   int attackRange = 32;          // how close the player must be (pixels)
-  int attackInterval = 5000;     // 5 seconds in milliseconds
+  int attackInterval = 2000;     // 2 seconds in milliseconds
   int hitboxDuration = 300;      // how long the hitbox stays visible (ms)
   int hitboxSize = 64;           // size of the hitbox square
   int damage = 1;
