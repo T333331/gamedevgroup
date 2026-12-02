@@ -41,5 +41,6 @@ if (keyPressed) {
   y = constrain(y, h/2, WorldH - h/2);
 
 } 
+void healthbar() {}
 
 }
