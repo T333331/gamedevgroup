@@ -48,7 +48,7 @@ if (keyPressed) {
 //Alan
 void healthbar() {
 
-  float hp_cap = (float) hp/max_hp;
+  //float hp_cap = (float) hp/max_hp;
   // Health bar background (red)
   //fill(255, 0, 0);
   //rect(x - 25, y - 45, 50, 8);
