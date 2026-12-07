@@ -12,6 +12,7 @@ w = 50;
 h = 50;
 speed = 4;
 health = 5;
+max_hp = 5;
 p1 = loadImage("Sprite in 128 pixels.png");
 }
 
@@ -20,6 +21,8 @@ pushStyle (); // svae the current settings imagemode being center
   imageMode (CENTER);// change only the player
 image(p1,x,y, w = 128, h = 128); // centers the image if you wanna adjust the sprite just change w and h
 popStyle();// make image mode corner again
+
+//healthbar(); if needed uncomment
 }
 void move() {}
 
@@ -41,6 +44,21 @@ if (keyPressed) {
   y = constrain(y, h/2, WorldH - h/2);
 
 } 
-void healthbar() {}
+
+//Alan
+void healthbar() {
+
+  float hp_cap = (float) hp/max_hp;
+  // Health bar background (red)
+  //fill(255, 0, 0);
+  //rect(x - 25, y - 45, 50, 8);
+  // if HP bar is needed then uncomment these.
+// not tested in game so might crash or not
+
+  // Actual current health (green)
+  //fill(0, 255, 0);
+  //rect(x - 25, y - 45, constrain(hp_cap * 50, 0, 50), 8);
+} // 
+
 
 }
