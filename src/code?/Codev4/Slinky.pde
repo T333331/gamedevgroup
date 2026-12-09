@@ -49,19 +49,19 @@ class Slinky {
   }
 
   public void moving() {
-    actionLockCounter ++;
+    actionLockCounter ++; //counts frame amount. 
 
     actionLockCounter ++;
 
-    if (actionLockCounter == 220) {
+    if (actionLockCounter == 220) { //frame count before it moves. 
       Random random = new Random();
-      int i = random.nextInt(100)+1;
+      int i = random.nextInt(100)+1; //gets a random interger between 0 and 100. 
 
 // moves around randomly almost every 4 seconds. 
-
-      if (x<2300) {
+// This holds the same problem as the Zorb.
+      if (x<2300) { // tried to implement boundary code here but it didn't work. Please fix. 
         if (x>100) {
-          if (i <=25) {
+          if (i <=25) { 
             y=y-speed;
           }
           if (i>25 && i <=50) {
@@ -73,12 +73,12 @@ class Slinky {
           if (i>75 && i <100) {
             x=x+speed;
           }
-          actionLockCounter = 0;
+          actionLockCounter = 0; //resets frames. 
         }
       }
     }
   }
-  void attend() {
+  void attend() { // If you're Alan, ignore this. 
     wait = millis() + 5000;
     //waits before switching gifs, but I'd take this out and replace it with the doll code. Then add that if a specific gif is playing, it's attacking. 
   }
