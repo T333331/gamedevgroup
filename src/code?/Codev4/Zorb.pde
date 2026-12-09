@@ -54,7 +54,7 @@ public class Zorb {
       Random random = new Random();
       int i = random.nextInt(100)+1;
 
-      if (x<2300) {
+      if (x<2300) { // tried to implement boundary code here but it didn't work. Please fix. 
         if (x>100) {
           if (i <=25) {
             y=y-speed;
@@ -68,7 +68,7 @@ public class Zorb {
           if (i>75 && i <100) {
             x=x+speed;
           }
-          actionLockCounter = 0;
+          actionLockCounter = 0; //resets frames. 
         }
       }
     }
