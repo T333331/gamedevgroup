@@ -54,9 +54,11 @@ public class Zorb {
       Random random = new Random();
       int i = random.nextInt(100)+1;
 
-      if (x<2300) { // tried to implement boundary code here but it didn't work. Please fix. 
-        if (x>100) {
-          if (i <=25) {
+// it doesn't check y, only x.
+// Removed the old check logic
+// actionlockcounter resets always at ==20
+
+        if (i <=25) {
             y=y-speed;
           }
           if (i>25 && i <=50) {
@@ -65,12 +67,15 @@ public class Zorb {
           if (i>50 && i <=75) {
             x=x-speed;
           }
-          if (i>75 && i <100) {
+          if (i>75 && i <=100) {
             x=x+speed;
           }
-          actionLockCounter = 0; //resets frames. 
-        }
-      }
+
+x = constrain(x,100,2300);  
+  y = constrain(y,100,2300); //Dont know the y values of the map, so adjust if needed, constrain might work
+
+    actionLockCounter = 0; //resets frames. 
+
     }
   }
 }
