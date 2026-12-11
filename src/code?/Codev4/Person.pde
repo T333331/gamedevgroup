@@ -1,4 +1,4 @@
-//I'll explain this is person instead... 
+//Alan
 import gifAnimation.*;
 class Player {
   Gif myAnimation;
@@ -109,7 +109,6 @@ class Player {
     if (isMovingLeft == false) {
 
       if (spacepressed == true) {if (lastdirleft == true) {
-          println("not moving left but pressing space");
           walkscore = 10;
         imageMode(CENTER);
         Leftslash.play();
@@ -124,7 +123,7 @@ class Player {
       if (spacepressed == false) {
         walkscore = 0;
       }
-      if (spacepressed) {
+      if (spacepressed==true) {
         walkscore = 11;
         imageMode(CENTER);
         Rightslash.play();
@@ -135,7 +134,6 @@ class Player {
 
       if (spacepressed == true) {
         if (lastdirright == true) {
-          println("not moving right but pressing space");
           walkscore = 11;
           imageMode(CENTER);
           Rightslash.play();
@@ -159,7 +157,6 @@ class Player {
     if (isMovingUp == false) {
 
       if (spacepressed == true) {if (lastdirup == true) {
-          println("not moving up but pressing space");
           walkscore = 9;
         imageMode(CENTER);
         Upslash.play();
@@ -182,7 +179,6 @@ class Player {
     if (isMovingDown == false) {
 
       if (spacepressed == true) {if (lastdirdown == true) {
-          println("not moving down but pressing space");
           walkscore = 8;
         imageMode(CENTER);
         Downslash.play();
@@ -191,10 +187,14 @@ class Player {
     }
   }
 
-  void attack() {
+  void dmgeffect() {
+    imageMode(CENTER);
+  image(damage,x,y);
   }
 
-  void fire() {
+  void defeffect() {
+  imageMode(CENTER);
+  image(invulnerable, x,y);
   }
 
   void update() {
