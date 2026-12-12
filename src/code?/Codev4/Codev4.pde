@@ -753,57 +753,65 @@ void gameplay() {
     }
   }
 
+ pushMatrix();
+  resetMatrix();   // ignore the camera translate so coordinates are screen-based
+
   //everything here is just a way to keep items in check.
   if (defcount>=1) {
-    image(gem, 400, 475);
+    //image(gem, 400, 475);
+    image(gem, 50, 740);
     edrop = 0;
   }
   if (defcount>=2) {
-    image(gem, 425, 475);
+    //image(gem, 425, 475);  im changing the coordinates so they appear in the bootom left, the original coordinates will still be here, but they will be commmented out
+    image(gem, 75, 740);
     edrop = 0;
   }
   if (defcount>=3) {
-    image(gem, 450, 475);
+    //image(gem, 450, 475);
+    image(gem, 100, 740);
     edrop = 0;
   }
   if (defcount>=4) {
-    image(gem, 475, 475);
+    //image(gem, 475, 475);
+    image(gem, 125, 740);
     edrop = 0;
   }
   if (lootcount>=1) {
-    image(loot, 200, 475);
+    image(loot, 150, 740);
     edrop = 0;
   }
   if (lootcount>=2) {
-    image(loot, 225, 475);
+    image(loot, 175, 740);
     edrop = 0;
   }
   if (lootcount>=3) {
-    image(loot, 250, 475);
+    image(loot, 200, 740);
     edrop = 0;
   }
   if (lootcount>=4) {
-    image(loot, 275, 475);
+    image(loot, 250, 740);
     edrop = 0;
   }
   text(":"+health, 50, 50);
 
   if (healthcount>=1) {
-    image(hp, 300, 475);
+    image(hp, 275, 740);
     edrop = 0;
   }
   if (healthcount>=2) {
-    image(hp, 325, 475);
+    image(hp, 300, 740);
     edrop = 0;
   }
   if (healthcount>=3) {
-    image(hp, 350, 475);
+    image(hp, 325, 740);
     edrop = 0;
   }
   if (healthcount>=4) {
-    image(hp, 375, 475);
+    image(hp, 350, 740);
     edrop = 0;
   }
+popMatrix();
 }
 
 void drawHUF(String roomName) {
