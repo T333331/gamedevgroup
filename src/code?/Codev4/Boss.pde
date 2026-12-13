@@ -32,7 +32,7 @@ class Boss {
   }
 
   boolean hitsPlayer(Player p) {
-    if (defeated || dist(x, y, p.x p.y) >= hitRange) {
+    if (defeated || dist(x, y, p.x, p.y) >= hitRange) {
       return false;
   }
 
