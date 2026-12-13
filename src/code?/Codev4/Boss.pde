@@ -1,10 +1,12 @@
 class Boss {
   int x, y, hitsTaken;
+  int playerAttackRange = 140;
   int attackRange = 220;
   int hitRange = 100;
   int playerAttackRange = 140;
   int defeatedAt;
   boolean defeated = false;
+  long lastPlayerHitAt = -1000;
 
   Boss(int bx, int by) {
     x = bx;
@@ -30,8 +32,18 @@ class Boss {
   }
 
   boolean hitsPlayer(Player p) {
-    return dist(x, y, p.x, p.y) < hitRange;
+    if (defeated || dist(x, y, p.x p.y) >= hitRange) {
+      return false;
   }
+
+  long now = millis();
+  if (now - lastPlayerHitAt < 1000) {
+    return false;
+  }
+
+  lastPlayerHitAt = now;
+  return false;
+}
 
   boolean canBeHit(Player p) {
     return dist(x, y, p.x, p.y) < playerAttackRange;
