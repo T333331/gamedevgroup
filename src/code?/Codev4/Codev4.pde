@@ -32,6 +32,8 @@ PImage bg;
 int beamscore = 0; // this is the object that chases you in the second level. It makes sure there aren't too many at a time.
 boolean spacepressed = false; // this checks if you press space (for attack)
 Gif myAnimation; //All of these are animation links and they can be found later in the code and in the enemy classes.
+Gif ClumpoIdle;
+Gif ClumpoAttack;
 Gif Bug;
 Gif Jello;
 Gif Chomp;
@@ -92,6 +94,8 @@ void setup() {
   Leftslash = new Gif(this, "sideway sword slash (left).gif");
   FlytrapAttack = new Gif(this, "FlytrapA.gif");
   SlinkyAttack = new Gif(this, "enemy 1 animated in 128 pixels (1).gif");
+  ClumpoIdle = new Gif(this, "Clumpo.gif");
+  ClumpoAttack = new Gif(this, "ClumpoAttack.gif");
   lootcount = 0; //these count stuff for items.
   healthcount = 0;
   defcount = 0;
