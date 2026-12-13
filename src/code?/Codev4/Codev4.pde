@@ -55,6 +55,7 @@ Gif Upslash;
 Gif Rightslash;
 Gif FlytrapAttack;
 Player p1; //Player.
+Boss boss;
 int CamX, CamY;
 
 void setup() {
@@ -177,6 +178,10 @@ void keyPressed() {
   if (keyCode == ' ') {
     spacepressed = true;
   } //relays spacepressed as true if you're pressing space.
+
+    if (levelnum == 4 && key ' ' && boss != null && boss.canBeHit(p1)) {
+      boss. takeHit();
+    }
 
 
   if (levelnum ==1) { //spawns in the level one enemies and spawns items in when they die.
@@ -487,6 +492,9 @@ void gameplay() {
   }
   if (levelnum==4) {
     image(lg, 0, 0);
+    if (boss != null) {
+      boss.display(p1);
+    }
     for (int i = 0; i < hps.size(); i++) {
       HP h = hps.get(i);
       hps.remove(h);
@@ -597,6 +605,7 @@ void gameplay() {
     if (f.isHit(p1)) {
       if (lvl3score == 7) {
         levelnum = 4;
+        boss = new Boss(WorldW / 2, WorldH / 2);
         finaldoors.remove(f);
       }
     }
