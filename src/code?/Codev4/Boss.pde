@@ -3,7 +3,7 @@ class Boss {
   int attackRange = 220;
   int hitRange = 100;
   int playerAttackRange = 140;
-  boolean deafeated = false;
+  boolean defeated = false;
 
   Boss(int bx, int by) {
     x = bx;
@@ -14,7 +14,7 @@ class Boss {
     pushStyle();
     imageMode(CENTER);
     if (defeated) {
-      image (ClumpoDefeat, x, y,);
+      image (ClumpoDefeat, x, y);
     } else if (dist(x, y, p.x, p.y) < attackRange) {
       image(ClumpoAttack, x, y);
       ClumpoAttack.play();
