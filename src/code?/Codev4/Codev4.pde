@@ -492,12 +492,14 @@ void gameplay() {
   }
   if (levelnum==4) {
     image(lg, 0, 0);
+
     if (boss != null) {
       boss.display(p1);
       if (boss.hitsPlayer(p1)) {
         lvl3score -= 1000;
       }
     }
+
     for (int i = 0; i < hps.size(); i++) {
       HP h = hps.get(i);
       hps.remove(h);
