@@ -179,7 +179,7 @@ void keyPressed() {
     spacepressed = true;
   } //relays spacepressed as true if you're pressing space.
 
-    if (levelnum == 4 && key ' ' && boss != null && boss.canBeHit(p1)) {
+    if (levelnum == 4 && key == ' ' && boss != null && boss.canBeHit(p1)) {
       boss. takeHit();
     }
 
