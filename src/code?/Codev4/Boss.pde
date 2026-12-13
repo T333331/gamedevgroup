@@ -1,10 +1,10 @@
 class Boss {
   int x, y, hitsTaken;
-  int playerAttackRange = 140;
   int attackRange = 220;
   int hitRange = 100;
-  int defeatedAt;
+  int playerAttackRange = 140;
   boolean defeated = false;
+  long defeatedAt;
   long lastPlayerHitAt = -1000;
 
   Boss(int bx, int by) {
@@ -19,8 +19,9 @@ class Boss {
 
     pushStyle();
     imageMode(CENTER);
+
     if (defeated) {
-      image (ClumpoDefeat, x, y);
+      image(ClumpoDefeat, x, y);
     } else if (dist(x, y, p.x, p.y) < attackRange) {
       image(ClumpoAttack, x, y);
       ClumpoAttack.play();
@@ -28,25 +29,26 @@ class Boss {
       image(ClumpoIdle, x, y);
       ClumpoIdle.play();
     }
+
     popStyle();
   }
 
   boolean hitsPlayer(Player p) {
     if (defeated || dist(x, y, p.x, p.y) >= hitRange) {
       return false;
-  }
+    }
 
-  long now = millis();
-  if (now - lastPlayerHitAt < 1000) {
-    return false;
-  }
+    long now = millis();
+    if (now - lastPlayerHitAt < 1000) {
+      return false;
+    }
 
-  lastPlayerHitAt = now;
-  return true;
-}
+    lastPlayerHitAt = now;
+    return true;
+  }
 
   boolean canBeHit(Player p) {
-    return dist(x, y, p.x, p.y) < playerAttackRange;
+    return !defeated && dist(x, y, p.x, p.y) < playerAttackRange;
   }
 
   void takeHit() {
