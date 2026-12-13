@@ -3,7 +3,6 @@ class Boss {
   int playerAttackRange = 140;
   int attackRange = 220;
   int hitRange = 100;
-  int playerAttackRange = 140;
   int defeatedAt;
   boolean defeated = false;
   long lastPlayerHitAt = -1000;
@@ -14,11 +13,12 @@ class Boss {
   }
 
   void display(Player p) {
-    pushStyle();
-    imageMode(CENTER);
     if (defeated && millis() - defeatedAt >= 3000) {
       return;
     }
+
+    pushStyle();
+    imageMode(CENTER);
     if (defeated) {
       image (ClumpoDefeat, x, y);
     } else if (dist(x, y, p.x, p.y) < attackRange) {
@@ -42,7 +42,7 @@ class Boss {
   }
 
   lastPlayerHitAt = now;
-  return false;
+  return true;
 }
 
   boolean canBeHit(Player p) {
