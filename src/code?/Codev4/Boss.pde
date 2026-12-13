@@ -3,6 +3,7 @@ class Boss {
   int attackRange = 220;
   int hitRange = 100;
   int playerAttackRange = 140;
+  int defeatedAt;
   boolean defeated = false;
 
   Boss(int bx, int by) {
@@ -13,6 +14,9 @@ class Boss {
   void display(Player p) {
     pushStyle();
     imageMode(CENTER);
+    if (defeated && millis() - defeatedAt >= 3000) {
+      return;
+    }
     if (defeated) {
       image (ClumpoDefeat, x, y);
     } else if (dist(x, y, p.x, p.y) < attackRange) {
@@ -41,6 +45,7 @@ class Boss {
     hitsTaken++;
     if (hitsTaken >= 10) {
       defeated = true;
+      defeatedAt = millis();
       ClumpoDefeat.play();
     }
   }
