@@ -18,7 +18,7 @@ ArrayList<Zorb> zorbs = new ArrayList<Zorb>(); //Arraylist number five.
 ArrayList<Bug> bugs = new ArrayList<Bug>(); // Arraylist number six.
 ArrayList<Doll> dolls = new ArrayList<Doll>(); // Arraylist number seven.
 ArrayList<Slinky> slinkys = new ArrayList<Slinky>(); // Arraylist number eight.
-ArrayList<Boss> boss = new ArrayList<Boss>(); // Arraylist number Clumpo :P
+Boss boss; // It's better to declare it like this since there's only one final boss.
 ArrayList<Chompy> chompys = new ArrayList<Chompy>(); //Arraylist
 ArrayList<Eyeleen> eyeleens = new ArrayList<Eyeleen>(); // arraylist
 ArrayList<HP> hps = new ArrayList<HP>(); // Some way to heal.
