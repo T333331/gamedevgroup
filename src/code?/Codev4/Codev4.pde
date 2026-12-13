@@ -34,6 +34,7 @@ boolean spacepressed = false; // this checks if you press space (for attack)
 Gif myAnimation; //All of these are animation links and they can be found later in the code and in the enemy classes.
 Gif ClumpoIdle;
 Gif ClumpoAttack;
+Gif ClumpoDefeat;
 Gif Bug;
 Gif Jello;
 Gif Chomp;
@@ -96,6 +97,7 @@ void setup() {
   SlinkyAttack = new Gif(this, "enemy 1 animated in 128 pixels (1).gif");
   ClumpoIdle = new Gif(this, "Clumpo.gif");
   ClumpoAttack = new Gif(this, "ClumpoAttack.gif");
+  ClumpoDefeat = new Gif(this, "ClumpoDefeat.gif");
   lootcount = 0; //these count stuff for items.
   healthcount = 0;
   defcount = 0;
