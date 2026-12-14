@@ -15,12 +15,12 @@ long nowhit, lasthit, cooldown=3000, nowdead, lastdead, deathcooldown =3000; //s
 int keyscore2 = 0, keyscore3 = 0;
 int dmgX = 0, defX = 0;
 PImage End;
-int timer, ba1health = 10;
-int ba2health = 10;
-int ba3health =10;
+public int timer, ba1health = 30;
+public int ba2health = 30;
+public int ba3health =30;
 int seconds = millis() + 1000;
-int bossv = 0;
-PImage Victory, Indicator,BI;
+public int bossv = 0;
+PImage Victory, Indicator, BI;
 ArrayList<Skull> skulls = new ArrayList<Skull>();
 ArrayList<BossArm> ba1 = new ArrayList<BossArm>();
 ArrayList<BossArm2> ba2 = new ArrayList<BossArm2>();
@@ -46,7 +46,7 @@ int WorldW = 2400; //
 int WorldH = 1400;  // Also another line that someone else did(Zoe).
 int bhealth = 1, chealth =2, dohealth = 3, ehealth = 2, shealth = 3, zhealth =1; //enemy health
 PImage bg;
-public int bosshealth = 20;
+public int bosshealth = 40;
 public int attacking = millis() +1;
 boolean Attackz() {
   nowhit = millis();
@@ -97,7 +97,7 @@ void setup() {
   tg = loadImage("level two background aaa (1).png"); //Recolor number one
   cg = loadImage("level three background aaa (3).png"); // recolor number 2
   lg = loadImage("level four background aaa.png");  // recolor number 3
-  Indicator = loadImage("Indicator (1).png");
+  Indicator = loadImage("Indicator (1) (1).png");
   Victory = loadImage("Victory.png");
   invulnerable = loadImage("invulnerable.png");
   End = loadImage("ES (1).png");
@@ -127,6 +127,7 @@ void setup() {
   Down = new Gif(this, "forward walk animated in 128 pixels.gif");
   Arm = new Gif(this, "Dollattack.gif");
   Upslash = new Gif(this, "front sword slash.gif");
+  Minus = new Gif(this, "Hit (1).gif");
   Downslash = new Gif(this, "back sword slash.gif");
   Arm = new Gif(this, "Arms.gif");
   Rightslash = new Gif(this, "sideway sword slash (right) 128 pixels.gif");
@@ -150,9 +151,9 @@ void setup() {
   gem = loadImage("Shield.png");
   invulnerable = loadImage("invulnerable.png");
   damage = loadImage("damage.png");
-  BI = loadimage("BInvulnerable.png");
-//file = new SoundFile(this, "BG.mp3.mp3");
-//  file.loop();
+  BI = loadImage("BInvulnerable.png");
+  //file = new SoundFile(this, "BG.mp3.mp3");
+  //  file.loop();
   textSize(38); //this can probably be taken out?
 } // end of void setup
 
@@ -203,7 +204,9 @@ void draw() {
       println(health);
       levelnum=5;
     }
-    if(bossv==3) {levelnum=6;}
+    if (bossv==4) {
+      levelnum=6;
+    }
 
     switch (starting) {
     case 's':
@@ -245,6 +248,9 @@ void keyPressed() {
         z.setAction();
         if (z.Attack(p1)) {
           if (keyCode == ' ') {
+      imageMode(CORNER);
+      image(Minus,z.x,z.y);
+      Minus.play();
             zorbs.remove(z);
             lvl1score +=1;
             if (random(4)<2) {
@@ -259,6 +265,9 @@ void keyPressed() {
         b.move_randomly();
         if (b.Attack(p1)) {
           if (keyCode == ' ') {
+            imageMode(CORNER);
+      image(Minus,b.x,b.y);
+      Minus.play();
             bugs.remove(b);
             lvl1score +=1;
             if (random(4)<2) {
@@ -275,6 +284,9 @@ void keyPressed() {
         c.Attacking(p1);
         if (c.Attack(p1)) {
           if (keyCode == ' ') {
+            imageMode(CORNER);
+      image(Minus,c.x,c.y);
+      Minus.play();
             if (dmgX>0) {
               chealth -=2;
               println("dmg boost for hit");
@@ -299,6 +311,9 @@ void keyPressed() {
         e.display();
         if (e.Attack(p1)) {
           if (keyCode == ' ') {
+            imageMode(CORNER);
+      image(Minus,e.x,e.y);
+      Minus.play();
             if (dmgX>0) {
               ehealth -=2;
               println("dmg boost for hit");
@@ -334,6 +349,8 @@ void keyPressed() {
         s.moving();
         if (s.Attack(p1)) {
           if (keyCode == ' ') {
+      image(Minus,s.x,s.y);
+      Minus.play();
             if (dmgX>0) {
               shealth -=2;
               println("dmg boost for hit");
@@ -358,6 +375,8 @@ void keyPressed() {
         dol.display();
         if (dol.Attack(p1)) {
           if (keyCode == ' ') {
+      image(Minus,dol.x,dol.y);
+      Minus.play();
             if (dmgX>0) {
               dohealth -=2;
               println("dmg boost for hit");
@@ -672,12 +691,9 @@ void gameplay() {
           skulls.add(new Skull(int(random(100, 2300)), int(random(200, 1250))));
           skulls.add(new Skull(int(random(100, 2300)), int(random(200, 1250))));
           bosses.add(new Boss(2000, 500));
-          if(ba1health>0) {
-          image(Indicator,600,50);}
-          if(ba2health>0) {
-          image(Indicator,1100,1050);}
-          if(ba3health>0) {
-          image(Indicator,850,50);}
+
+          imageMode(CENTER);
+          image(Indicator, 350, 740);
           ba1.add(new BossArm(500, 50));
           ba2.add(new BossArm2(1000, 1050));
           ba3.add(new BossArm3(750, 50));
@@ -690,13 +706,19 @@ void gameplay() {
         Skull s = skulls.get(i);
         s.display();
         s.move_randomly();
-        if(s.isHit(p1)) {health--;}
+        if (s.isHit(p1)) {
+          health--;
+          skulls.remove(s);
+          skulls.add(new Skull(int(random(100, 2300)), int(random(200, 1250))));
+        }
       }
       for (int i = 0; i < ba1.size(); i++) { //defines the defense item.
         BossArm ba1s = ba1.get(i);
         ba1s.display();
         if (ba1s.Attack(p1)) {
           if (spacepressed) {
+            image(Minus,ba1s.x,ba1s.y);
+      Minus.play();
             ba1health --;
           }
         }
@@ -710,6 +732,8 @@ void gameplay() {
         ba2s.display();
         if (ba2s.Attack(p1)) {
           if (spacepressed) {
+            image(Minus,ba2s.x,ba2s.y);
+      Minus.play();
             ba2health --;
           }
         }
@@ -723,6 +747,8 @@ void gameplay() {
         ba3s.display();
         if (ba3s.Attack(p1)) {
           if (spacepressed) {
+            image(Minus,ba3s.x,ba3s.y);
+      Minus.play();
             ba3health --;
           }
         }
@@ -738,9 +764,14 @@ void gameplay() {
         ba.display();
         ba.move_randomly();
         if (ba.isHit(p1)) {
-          beams.remove(ba);
-          health--;
-          beamscore --;
+          if (defX>0) {
+            defX--;
+            println("block lost");
+          } else {
+            beams.remove(ba);
+            health--;
+            beamscore --;
+          }
         }
       }
       for (int i = 0; i < chompys.size(); i++) {//adds plant enemy and removes health if hit.
@@ -865,12 +896,16 @@ void gameplay() {
         if (bo.Attack(p1)) {
           if (spacepressed) {
             if (bossv==3) {
-                bosshealth--;
-                println(bosshealth);} else {image(BI,x,y);}
-                if (bosshealth==0) {
-                  ClumpoDefeat.play();
-                }
-              }
+              image(Minus,bo.x,bo.y);
+      Minus.play();
+              bosshealth--;
+              println(bosshealth);
+            } else {
+              imageMode(CENTER);
+              image(BI, bo.x, bo.y);
+            }
+            if (bosshealth==0) {
+              bossv++;
             }
           }
         }
@@ -961,27 +996,27 @@ void gameplay() {
       edrop = 0;
     }
     if (lootcount>=4) {
-      image(loot, 250, 740);
+      image(loot, 225, 740);
       edrop = 0;
     }
     text(""+health, 50, 50);
     textSize(15);
-    text("P for health, L for damage, G for Defense", 50,710);
+    text("Press: G for Defense, L for damage, P for health", 50, 710);
 
     if (healthcount>=1) {
-      image(hp, 275, 740);
+      image(hp, 250, 740);
       edrop = 0;
     }
     if (healthcount>=2) {
-      image(hp, 300, 740);
+      image(hp, 275, 740);
       edrop = 0;
     }
     if (healthcount>=3) {
-      image(hp, 325, 740);
+      image(hp, 300, 740);
       edrop = 0;
     }
     if (healthcount>=4) {
-      image(hp, 350, 740);
+      image(hp, 325, 740);
       edrop = 0;
     }
     popMatrix();
