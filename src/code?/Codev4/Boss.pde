@@ -21,16 +21,26 @@ class Boss {
     imageMode(CENTER);
 
     if (defeated) {
-      image(ClumpoDefeat, x, y);
+      drawFacingPlayer(ClumpoDefeat, p);
     } else if (dist(x, y, p.x, p.y) < attackRange) {
-      image(ClumpoAttack, x, y);
+      drawFacingPlayer(ClumpoAttack, p);
       ClumpoAttack.play();
     } else {
-      image(ClumpoIdle, x, y);
+      drawFacingPlayer(ClumpoIdle, p);
       ClumpoIdle.play();
     }
 
     popStyle();
+  }
+
+  void drawFacingPlayer(Gif animation, Player p) {
+    pushMatrix();
+    translate(x, y);
+    if (p.x > x) {
+      scale(-1, 1);
+    }
+    image(animation, 0, 0);
+    popMatrix();
   }
 
   boolean hitsPlayer(Player p) {
