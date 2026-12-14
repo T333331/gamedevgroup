@@ -20,7 +20,7 @@ int ba2health = 20;
 int ba3health =20;
 int seconds = millis() + 1000;
 int bossv = 0;
-PImage Victory, Indicator;
+PImage Victory, Indicator,BI;
 ArrayList<Skull> skulls = new ArrayList<Skull>();
 ArrayList<BossArm> ba1 = new ArrayList<BossArm>();
 ArrayList<BossArm2> ba2 = new ArrayList<BossArm2>();
@@ -150,7 +150,7 @@ void setup() {
   gem = loadImage("Shield.png");
   invulnerable = loadImage("invulnerable.png");
   damage = loadImage("damage.png");
-  
+  BI = loadimage("BInvulnerable.png");
 //file = new SoundFile(this, "BG.mp3.mp3");
 //  file.loop();
   textSize(38); //this can probably be taken out?
@@ -864,7 +864,7 @@ void gameplay() {
             if (bossv==3) {
               if (random(2)<=2) {
                 bosshealth--;
-                println(bosshealth);
+                println(bosshealth); else {image(BI,x,y);}
                 if (bosshealth==0) {
                   ClumpoDefeat.play();
                 }
