@@ -44,17 +44,17 @@ class Skull { //since all enemy classes are basically the same, I'm only pointin
     if (abs(x - p1.x) < abs(y - p1.y )){
       if (y<p1.y) {
         speedX = 0;
-        speedY = 2;
+        speedY = 6;
       } else {
         speedX = 0;
-        speedY = -2;
+        speedY = -6;
       }
     } else {
       if (x<p1.x) {
-        speedX = 2;
+        speedX = 6;
         speedY = 0;
       } else {
-        speedX = -2;
+        speedX = -6;
         speedY = 0;
       }
     }
