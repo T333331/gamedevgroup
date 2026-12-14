@@ -15,9 +15,9 @@ long nowhit, lasthit, cooldown=3000, nowdead, lastdead, deathcooldown =3000; //s
 int keyscore2 = 0, keyscore3 = 0;
 int dmgX = 0, defX = 0;
 PImage End;
-int timer, ba1health = 20;
-int ba2health = 20;
-int ba3health =20;
+int timer, ba1health = 10;
+int ba2health = 10;
+int ba3health =10;
 int seconds = millis() + 1000;
 int bossv = 0;
 PImage Victory, Indicator,BI;
@@ -46,7 +46,7 @@ int WorldW = 2400; //
 int WorldH = 1400;  // Also another line that someone else did(Zoe).
 int bhealth = 1, chealth =2, dohealth = 3, ehealth = 2, shealth = 3, zhealth =1; //enemy health
 PImage bg;
-public int bosshealth = 40;
+public int bosshealth = 20;
 public int attacking = millis() +1;
 boolean Attackz() {
   nowhit = millis();
@@ -862,9 +862,8 @@ void gameplay() {
         if (bo.Attack(p1)) {
           if (spacepressed) {
             if (bossv==3) {
-              if (random(2)<=2) {
                 bosshealth--;
-                println(bosshealth); else {image(BI,x,y);}
+                println(bosshealth);} else {image(BI,x,y);}
                 if (bosshealth==0) {
                   ClumpoDefeat.play();
                 }
