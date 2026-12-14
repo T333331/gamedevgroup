@@ -2,6 +2,9 @@
 
 ### Forest of Beasts 
 
+## Libraries needed: 
+Sound, GifAnimation
+
 ## Player: 
 The player is an unnamed fighter.
 
