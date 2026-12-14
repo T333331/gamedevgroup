@@ -97,7 +97,7 @@ void setup() {
   tg = loadImage("level two background aaa (1).png"); //Recolor number one
   cg = loadImage("level three background aaa (3).png"); // recolor number 2
   lg = loadImage("level four background aaa.png");  // recolor number 3
-  Indicator = loadImage("Indicator.png");
+  Indicator = loadImage("Indicator (1).png");
   Victory = loadImage("Victory.png");
   invulnerable = loadImage("invulnerable.png");
   End = loadImage("ES (1).png");
