@@ -14,6 +14,7 @@ class BossArm {
 
   void display() {
     imageMode(CENTER);
+    image(Indicator, 600,50);
     image(b1,x,y);
   }
 
