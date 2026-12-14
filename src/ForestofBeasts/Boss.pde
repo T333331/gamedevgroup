@@ -13,8 +13,12 @@ class Boss {
   }
 
   void display() {
-    if(bosshealth>0) {
-    image(ClumpoIdle,x,y);} else {image(ClumpoDefeat,x,y);}
+    if(bossv<3) {image(BI,x,y);}
+    if (bosshealth>0) {
+      image(ClumpoIdle, x, y);
+    } else {
+      image(ClumpoDefeat, x, y);
+    }
   }
 
 
@@ -24,7 +28,8 @@ class Boss {
       return true;
     } else {
       return false;
-    }}
+    }
+  }
 
   boolean canBeHit(Player p) {
     return !defeated && dist(x, y, p.x, p.y) < playerAttackRange;
