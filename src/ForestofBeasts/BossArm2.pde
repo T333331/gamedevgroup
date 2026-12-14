@@ -12,6 +12,7 @@ PImage b2;
   }
 
   void display() {
+    image(Indicator,1100,1050);
     imageMode(CENTER);
     image(b2,x,y);
   }
