@@ -672,9 +672,12 @@ void gameplay() {
           skulls.add(new Skull(int(random(100, 2300)), int(random(200, 1250))));
           skulls.add(new Skull(int(random(100, 2300)), int(random(200, 1250))));
           bosses.add(new Boss(2000, 500));
-          image(Indicator,600,50);
-          image(Indicator,1100,1050);
-          image(Indicator,850,50);
+          if(ba1health>0) {
+          image(Indicator,600,50);}
+          if(ba2health>0) {
+          image(Indicator,1100,1050);}
+          if(ba3health>0) {
+          image(Indicator,850,50);}
           ba1.add(new BossArm(500, 50));
           ba2.add(new BossArm2(1000, 1050));
           ba3.add(new BossArm3(750, 50));
