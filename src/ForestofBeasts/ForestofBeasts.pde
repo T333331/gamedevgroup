@@ -20,7 +20,7 @@ int ba2health = 20;
 int ba3health =20;
 int seconds = millis() + 1000;
 int bossv = 0;
-PImage Victory;
+PImage Victory, Indicator;
 ArrayList<Skull> skulls = new ArrayList<Skull>();
 ArrayList<BossArm> ba1 = new ArrayList<BossArm>();
 ArrayList<BossArm2> ba2 = new ArrayList<BossArm2>();
@@ -97,6 +97,7 @@ void setup() {
   tg = loadImage("level two background aaa (1).png"); //Recolor number one
   cg = loadImage("level three background aaa (3).png"); // recolor number 2
   lg = loadImage("level four background aaa.png");  // recolor number 3
+  Indicator = loadImage("Indicator.png");
   Victory = loadImage("Victory.png");
   invulnerable = loadImage("invulnerable.png");
   End = loadImage("ES (1).png");
@@ -671,8 +672,11 @@ void gameplay() {
           skulls.add(new Skull(int(random(100, 2300)), int(random(200, 1250))));
           skulls.add(new Skull(int(random(100, 2300)), int(random(200, 1250))));
           bosses.add(new Boss(2000, 500));
+          image(Indicator,600,50);
+          image(Indicator,1100,1050);
+          image(Indicator,850,50);
           ba1.add(new BossArm(500, 50));
-          ba2.add(new BossArm2(1000, 750));
+          ba2.add(new BossArm2(1000, 1050));
           ba3.add(new BossArm3(750, 50));
           ClumpoIdle.play();
         }
