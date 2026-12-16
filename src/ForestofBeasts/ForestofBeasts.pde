@@ -164,7 +164,7 @@ void draw() {
 
 
   if (levelnum==5) {
-    image(End, width/2, height/2);
+    image(End, 0, 0);
   }
   if (levelnum==6) {
     image(Victory, width/2, height/2);
