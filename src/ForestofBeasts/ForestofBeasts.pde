@@ -1,10 +1,10 @@
-import processing.sound.SoundFile;
+//import processing.sound.SoundFile;
 import java.util.Random;
 // Zoe Abraham
 
 import gifAnimation.*; // why is this here? For later reference, of course.
-import processing.sound.*;
-SoundFile file;
+//import processing.sound.*;
+//SoundFile file;
 char starting = 's'; //this literally does nothing escept for the start screen.
 int lootcount, healthcount, defcount, edrop, time, time2, health, lvl1score=0, lvl3score= 0, hitscore, hitonce = 0, keyscore = 0, keyinv = 0; // so many scores...
 public int  lvl2score =0;
@@ -152,8 +152,8 @@ void setup() {
   invulnerable = loadImage("invulnerable.png");
   damage = loadImage("damage.png");
   BI = loadImage("BInvulnerable.png");
-  file = new SoundFile(this, "BG.mp3.mp3");
-  file.loop();
+  //file = new SoundFile(this, "BG.mp3.mp3");
+  //file.loop();
   textSize(38); //this can probably be taken out?
 } // end of void setup
 
